@@ -2,6 +2,7 @@ import { projects, workIntro } from '../../data/projects.js';
 import SectionHeading from '../shared/SectionHeading.jsx';
 import ResponsiveImage from '../shared/ResponsiveImage.jsx';
 import Icon from '../shared/Icons.jsx';
+import StatusPill from '../shared/StatusPill.jsx';
 import './Work.css';
 
 export default function Work() {
@@ -25,12 +26,13 @@ export default function Work() {
                 )}
               </div>
               <div className="work-card__body">
-                <p className="work-card__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-                <p className="work-card__kind">
-                  {p.kind} · {p.timeline}
-                </p>
+                <div className="work-card__top">
+                  <p className="work-card__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </p>
+                  <StatusPill status={p.status} />
+                </div>
+                <p className="work-card__kind">{p.kind}</p>
                 <h3 className="work-card__title">
                   {/* Stretched link: whole card is clickable */}
                   <a href={`#/work/${p.slug}`} className="work-card__link">

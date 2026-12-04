@@ -17,14 +17,19 @@
   overflow: hidden;
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
 }
-.work-card--featured {
+/* First project spans the full row. With an even number of projects, the last one
+   would sit alone in a half-empty row, so it gets the same full-width layout. */
+.work-card--featured,
+.work-card:last-child:nth-child(even) {
   grid-column: 1 / -1;
   flex-direction: row;
 }
-.work-card--featured .work-card__media {
+.work-card--featured .work-card__media,
+.work-card:last-child:nth-child(even) .work-card__media {
   flex: 1.15;
 }
-.work-card--featured .work-card__body {
+.work-card--featured .work-card__body,
+.work-card:last-child:nth-child(even) .work-card__body {
   flex: 1;
   justify-content: center;
 }
@@ -44,6 +49,12 @@
   flex-direction: column;
   gap: 0.6rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.work-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 .work-card__num {
   font: 500 0.85rem/1 var(--font-mono);
@@ -125,7 +136,8 @@
   .work__list {
     grid-template-columns: 1fr;
   }
-  .work-card--featured {
+  .work-card--featured,
+  .work-card:last-child:nth-child(even) {
     flex-direction: column;
   }
 }

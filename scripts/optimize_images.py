@@ -12,6 +12,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 WA = "images/WhatsApp Image 2026-11-25 at "
 SS = "images/Screenshot 2026-11-26 "
+FS = "public/case-studies/flexistock-"
 
 # (source, output folder, output name, widths, crop ratio w/h or None, focus point (x, y) 0..1)
 JOBS = [
@@ -23,6 +24,7 @@ JOBS = [
     ("images/misslibrary.png", "public/images/work", "miss-library", [800, 1280, 1920], 16 / 10, (0.5, 0.5)),
     (SS + "124053.png", "public/images/work", "choir", [800, 1280], 16 / 10, (0.28, 0.5)),
     (SS + "121856.png", "public/images/work", "contact-app", [600], 16 / 10, (0.5, 0.4)),
+    (FS + "today.png", "public/images/work", "flexistock", [800], 16 / 10, (0.4, 0.5)),
 ]
 
 # Case-study screenshots: never cropped. (source, project slug, output name)
@@ -31,6 +33,12 @@ SCREENSHOTS = [
     (SS + "124053.png", "choir", "voices"),
     (SS + "124030.png", "choir", "playback"),
     (SS + "124145.png", "choir", "bar-editor"),
+    (FS + "today.png", "flexistock", "today"),
+    (FS + "sales-chart.png", "flexistock", "sales-chart"),
+    (FS + "products.png", "flexistock", "products"),
+    (FS + "credit.png", "flexistock", "credit"),
+    (FS + "till.png", "flexistock", "till"),
+    (FS + "close-till.png", "flexistock", "close-till"),
     (SS + "122051.png", "miss-library", "home"),
     (SS + "122130.png", "miss-library", "books"),
     (SS + "122320.png", "miss-library", "create-book"),

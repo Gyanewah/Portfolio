@@ -1,6 +1,7 @@
 import { projects } from '../../data/projects.js';
 import ResponsiveImage from '../shared/ResponsiveImage.jsx';
 import Icon from '../shared/Icons.jsx';
+import StatusPill from '../shared/StatusPill.jsx';
 import './CaseStudy.css';
 
 function Section({ n, id, title, children }) {
@@ -23,7 +24,6 @@ export default function CaseStudy({ project }) {
   const hasMedia = project.video || project.screenshots.length > 0;
 
   const meta = [
-    ['Timeline', project.timeline],
     ['Team', project.team],
     ['My role', project.role],
     ['Stack', project.stack.join(', ')],
@@ -42,6 +42,11 @@ export default function CaseStudy({ project }) {
           <h1 id="case-title" className="case__title">
             {project.title}
           </h1>
+          {project.status && (
+            <p className="case__status">
+              <StatusPill status={project.status} />
+            </p>
+          )}
 
           <dl className="case__meta">
             {meta.map(([k, v]) => (

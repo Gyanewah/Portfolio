@@ -1,5 +1,8 @@
 // Projects, strongest first. Each becomes a card in "Selected work" and a case-study page at #/work/<slug>.
 //
+// Header: `status` ('In progress' shows a pill; leave it out for finished projects), team, role, stack.
+// No dates anywhere.
+//
 // Case-study structure (same for every project):
 //   1. Overview      → `overview` (one string per paragraph)
 //   2. What I did    → `did` (bullet list)
@@ -31,7 +34,7 @@ export const projects = [
     title: 'Choir',
     summary: 'A web app that helps choral singers practise their part.',
     kind: 'Personal project',
-    timeline: 'July 2026 – in progress',
+    status: 'In progress',
     team: 'Solo',
     role: 'Full-stack developer',
     stack: ['React', 'TypeScript', 'NestJS', 'PostgreSQL'],
@@ -64,11 +67,51 @@ export const projects = [
     ],
   },
   {
+    slug: 'flexistock',
+    title: 'FlexiStock',
+    summary: 'An inventory, point-of-sale and customer-credit app for small shops.',
+    kind: 'Team project',
+    status: 'In progress',
+    team: '2 developers',
+    role: 'Co-developer',
+    stack: ['React Native (Expo)', 'TypeScript', 'Supabase', 'Node.js'],
+    links: [{ label: 'Live website', href: 'https://krate-inventory.vercel.app' }],
+    cover: {
+      src: '/images/work/flexistock',
+      widths: [800],
+      alt: 'FlexiStock owner dashboard with today’s sales, quick actions and stock running low',
+    },
+    overview: [
+      'An inventory, point-of-sale and customer-credit app for small shops. Owners manage products, stores, staff, suppliers and credit, and see their sales. Cashiers sell from a till with barcode scanning and a daily cash count, without ever seeing cost prices. It runs as a phone app and as a website.',
+    ],
+    did: [
+      'Built the website version: a responsive laptop/tablet layout with a sidebar, deployed on Vercel with the Express API as a serverless function',
+      'Added multi-store support, so an owner can switch between, add and rename stores',
+      'Built staff product requests: staff scan new items, and owners price and approve them before they can be sold',
+      'Built the suppliers page, stock batches with first-in-first-out costing, and deliveries counted by staff and confirmed by the owner',
+      'Built cash drawer sessions: opening count, expected cash at closing, and shortages shown to the owner',
+      'Secured the database: limited what staff can read, added input validation and wrote a 19-case security test suite that runs on every push',
+      'Added account features: business sign-up with a first store created automatically, a first-time guided tour, a password policy, password change and account deletion',
+      'Set up CI with GitHub Actions and error reporting with Sentry, and designed the logo, app icon and opening animation',
+    ],
+    techStack:
+      'TypeScript, React Native + Expo (Expo Router, react-native-web), Supabase (PostgreSQL, Auth, Storage, Row Level Security), Node.js + Express, Vercel, Sentry, GitHub Actions',
+    video: null,
+    // Originals in public/case-studies/; optimised copies made by `npm run images`. Alt text = caption.
+    screenshots: [
+      ['today', 1254, 583, 'The owner’s daily overview: sales, quick actions and stock running low.'],
+      ['sales-chart', 1260, 586, 'Weekly sales chart and each cashier’s cash drawer for the day.'],
+      ['products', 1252, 585, 'Product list per store, with stock levels, status and price.'],
+      ['credit', 1260, 583, 'Customer credit: who owes what, with payments recorded as they come in.'],
+      ['till', 1275, 583, 'The cashier’s till: scan or search a product to start a sale, in cash or on credit.'],
+      ['close-till', 1264, 583, 'Closing the till: the app works out the cash the drawer should hold.'],
+    ].map(([name, w, h, caption]) => shot('flexistock', name, w, h, caption, caption)),
+  },
+  {
     slug: 'miss-library',
     title: 'Miss Library',
     summary: 'A bookshop management web app built with NestJS and React.',
     kind: 'Team project · JUNIA M1',
-    timeline: 'November 2025',
     team: '3 (JUNIA M1 project)',
     role: 'Frontend developer',
     stack: ['React', 'NestJS', 'SQLite'],
@@ -107,7 +150,6 @@ export const projects = [
     title: 'Contact App',
     summary: 'A JavaFX + SQLite desktop contact manager.',
     kind: 'Team project',
-    timeline: 'February 2026',
     team: '4',
     role: 'Forms, detail view & navigation',
     stack: ['Java', 'JavaFX', 'SQLite'],
